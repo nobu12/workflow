@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: AWS CloudFormation template to create a monthly budget with notifications.
+
+Resources:
+  MonthlyBudgetResource:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: 1
+          Unit: USD
+        BudgetName: MonthlyBudget
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 1
+            ThresholdType: ABSOLUTE_VALUE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: nobu12n@gmail.com
